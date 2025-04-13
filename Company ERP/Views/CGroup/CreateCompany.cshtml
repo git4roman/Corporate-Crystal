@@ -1,0 +1,8 @@
+﻿@model List<Company>
+
+<form asp-controller="CGroup" asp-action="CreateCompany" method="post">
+	CGroup ID: <input type="number" name="CGroupId" value=@ViewBag.cGroupId  />
+	Name of Company : <input type="text" name="Name" value="" />
+	Location of Company: <input type="text" name="Location" value="" />
+	<button>Submit</button>
+</form>
