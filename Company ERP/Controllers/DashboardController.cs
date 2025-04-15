@@ -6,20 +6,26 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Company_ERP.Controllers
 {
-    public class CGroupController : Controller
+    public class DashboardController : Controller
     {
         // GET: CGroupController
         private readonly ICGroupService _cGroupService;
         private readonly ICompanyService _companyService;
-        public CGroupController(ICGroupService cGroupService, ICompanyService companyService) {
+        public DashboardController(ICGroupService cGroupService, ICompanyService companyService) {
             _cGroupService = cGroupService;
             _companyService = companyService;
         }
         public IActionResult Index()
         {
+            return View();
+            //return Json(cgroups);
+        }
+
+
+        public IActionResult GetAllCGroups()
+        {
             var cgroups = _cGroupService.GetAll();
             return View(cgroups);
-            //return Json(cgroups);
         }
 
         [HttpGet]
@@ -29,37 +35,37 @@ namespace Company_ERP.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(CGroup cgroup)
+        public IActionResult CreateCGroup(CGroup cgroup)
         {
 
             _cGroupService.Add(cgroup);
             _cGroupService.GetAll();
             _cGroupService.SaveChanges();
             //return Json(new { msg = "Successfully Created CGroup" });
-            return RedirectToAction("Index");
+            return RedirectToAction("GetAllCGroups");
         }
 
         [HttpGet]
-        public IActionResult Delete(int id)
+        public IActionResult DeleteCGroup(int id)
         {
             _cGroupService.Delete(id);
             //return Json(new { msg = $"Successfully deleted Item with id: {id}" });
-            return RedirectToAction("Index");
+            return RedirectToAction("GetAllCGroups");
         }
 
         [HttpGet]
-        public IActionResult Update(int id)
+        public IActionResult UpdateCGroup(int id)
         {
             var cGroup = _cGroupService.Get(id);
             return View(cGroup);
         }
 
         [HttpPost]
-        public IActionResult Update(CGroup cgroup)
+        public IActionResult UpdateCGroup(CGroup cgroup)
         {
             _cGroupService.Update(cgroup);
             //_cGroupService.SaveChanges();
-            return RedirectToAction("Index");
+            return RedirectToAction("GetAllCGroups");
         }
 
         [HttpPost]
