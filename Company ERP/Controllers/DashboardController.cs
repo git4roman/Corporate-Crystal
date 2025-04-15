@@ -28,11 +28,11 @@ namespace Company_ERP.Controllers
             return View(cgroups);
         }
 
-        [HttpGet]
-        public IActionResult CreateCGroup()
-        {
-            return View();
-        }
+        //[HttpGet]
+        //public IActionResult CreateCGroup()
+        //{
+        //    return View();
+        //}
 
         [HttpPost]
         public IActionResult CreateCGroup(CGroup cgroup)
