@@ -1,71 +1,65 @@
 ﻿using System.Text.RegularExpressions;
 using Company_ERP.Models;
-using Company_ERP.Repository.IRepository;
 using Company_ERP.Services.IServices;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Company_ERP.Controllers
 {
-    public class DashboardController : Controller
+    public class CGroupController : Controller
     {
         // GET: CGroupController
         private readonly ICGroupService _cGroupService;
         private readonly ICompanyService _companyService;
-        public DashboardController(ICGroupService cGroupService, ICompanyService companyService, IUnitOfWork unitOfWork) {
+        public CGroupController(ICGroupService cGroupService, ICompanyService companyService) {
             _cGroupService = cGroupService;
             _companyService = companyService;
         }
         public IActionResult Index()
         {
-            return View();
+            var cgroups = _cGroupService.GetAll();
+            return View(cgroups);
             //return Json(cgroups);
         }
 
-        public IActionResult GetAllCGroups()
+        [HttpGet]
+        public IActionResult Create()
         {
-            var cgroups = _cGroupService.GetAll();
-            return View(cgroups);
+            return View();
         }
 
-        //[HttpGet]
-        //public IActionResult CreateCGroup()
-        //{
-        //    return View();
-        //}
-
         [HttpPost]
-        public IActionResult CreateCGroup(CGroup cgroup)
+        public IActionResult Create(CGroup cgroup)
         {
 
             _cGroupService.Add(cgroup);
             _cGroupService.GetAll();
             _cGroupService.SaveChanges();
             //return Json(new { msg = "Successfully Created CGroup" });
-            return RedirectToAction("GetAllCGroups");
+            return RedirectToAction("Index");
         }
 
         [HttpGet]
-        public IActionResult DeleteCGroup(int id)
+        public IActionResult Delete(int id)
         {
             _cGroupService.Delete(id);
             //return Json(new { msg = $"Successfully deleted Item with id: {id}" });
-            return RedirectToAction("GetAllCGroups");
+            return RedirectToAction("Index");
         }
 
         [HttpGet]
-        public IActionResult UpdateCGroup(int id)
+        public IActionResult Update(int id)
         {
             var cGroup = _cGroupService.Get(id);
             return View(cGroup);
         }
 
         [HttpPost]
-        public IActionResult UpdateCGroup(CGroup cgroup)
+        public IActionResult Update(CGroup cgroup)
         {
             _cGroupService.Update(cgroup);
             //_cGroupService.SaveChanges();
-            return RedirectToAction("GetAllCGroups");
+            return RedirectToAction("Index");
         }
 
         [HttpPost]
