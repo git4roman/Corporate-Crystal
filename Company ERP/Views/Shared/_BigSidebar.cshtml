@@ -1,19 +1,18 @@
-﻿<div class="sidebar bg-dark text-white" style="width: 250px; height: 100vh; position: fixed; top: 0; left: 0; padding: 1rem;">
-    <h4 class="mb-4">Menu</h4>
-    <ul class="nav flex-column">
-        <li class="nav-item">
-            <a class="nav-link text-white" href="/Home/Index">Dashboard</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="/Company/List">Companies</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-white" href="/Branch/List">Branches</a>
-        </li>
-    </ul>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+﻿<div class="sidebar d-flex flex-column bg-dark text-white p-3" style="min-height: 100vh;">
+    <h4 class="text-white mb-4">Crystal ERP</h4>
+
+    <!-- Company Management Section -->
+    <div class="mb-4">
+        <h6 class="text-uppercase text-secondary small">Company Management</h6>
+        <a href="/dashboard/GetAllCGroups" class="text-white py-2 d-block text-decoration-none">🏢 Company Groups</a>
+        <a href="/Company" class="text-white py-2 d-block text-decoration-none">🏬 Companies</a>
+        <a href="/Branch" class="text-white py-2 d-block text-decoration-none">🏣 Branches</a>
     </div>
+
+    @* <!-- User Management Section --> *@
+    @* <div> *@
+    @*     <h6 class="text-uppercase text-secondary small">User Management</h6> *@
+    @*     <a href="/User" class="text-white py-2 d-block text-decoration-none">👤 Users</a> *@
+    @*     <a href="/Role" class="text-white py-2 d-block text-decoration-none">🛡️ Roles</a> *@
+    @* </div> *@
 </div>
