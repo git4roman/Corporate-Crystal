@@ -8,7 +8,7 @@ namespace Company_ERP.Configurations
     {
         public void Configure(EntityTypeBuilder<CompanyGroup> builder)
         {
-            builder.ToTable("CompanyGroups");
+            builder.ToTable("company_groups");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id)
                    .IsRequired()

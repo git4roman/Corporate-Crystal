@@ -24,16 +24,13 @@ namespace Company_ERP.Configurations
                    .HasDefaultValueSql("GETUTCDATE()")
                    .ValueGeneratedOnAdd()
                    .HasColumnName("created_date");
-            builder.Property(x => x.CGroupId)
-                   .HasColumnName("c_group_id");
-            builder.HasOne(x => x.CGroup)
-                   .WithMany(x => x.Companies)
-                   .HasForeignKey(x => x.CGroupId)
+            builder.Property(x => x.CompanyGroupId)
+                   .HasColumnName("company_group_id");
+            builder.HasOne(x => x.CompanyGroup)
+                   .WithMany()
+                   .HasForeignKey(x => x.CompanyGroupId)
                    .OnDelete(DeleteBehavior.Cascade);
-            builder.HasMany(x => x.Branches)
-                   .WithOne()
-                   .HasForeignKey(x => x.CompanyId)
-                   .OnDelete(DeleteBehavior.Cascade);
+           
             
         }
     }

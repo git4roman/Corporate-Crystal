@@ -28,15 +28,8 @@ namespace Company_ERP.Configurations
                    .ValueGeneratedOnAdd()
                    .HasColumnName("created_date");
             builder.Property(x => x.CompanyId)
-                   .HasColumnName("company_id");
-            builder.HasOne(x => x.Company)
-                   .WithMany(x => x.Branches)
-                   .HasForeignKey(x => x.CompanyId)
-                   .OnDelete(DeleteBehavior.Restrict);
-            builder.HasMany(x => x.Users)
-                   .WithOne(x => x.Branch)
-                   .HasForeignKey(x => x.BranchId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .HasColumnName("company_id");           
+           
         }
     }
 
