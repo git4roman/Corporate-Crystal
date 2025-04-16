@@ -8,10 +8,9 @@ namespace Company_ERP.Models
         public string Name { get; set; } = string.Empty;
         public string Location { get; set; }= string.Empty;
         public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
-        public int CGroupId { get; set; }
-        public virtual CGroup CGroup { get; set; } = null!;
-        public virtual ICollection<Branch> Branches { get; set; }= new List<Branch>();
-
+        public int CompanyGroupId { get; set; }
+        public virtual CompanyGroup ComapnyGroup { get; set; } = null!;
+       
 
     }
 }

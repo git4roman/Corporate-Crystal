@@ -4,11 +4,11 @@ using Company_ERP.Models;
 
 namespace Company_ERP.Configurations
 {
-    public class CGroupConfig : IEntityTypeConfiguration<CGroup>
+    public class CompanyGroupConfig : IEntityTypeConfiguration<CompanyGroup>
     {
-        public void Configure(EntityTypeBuilder<CGroup> builder)
+        public void Configure(EntityTypeBuilder<CompanyGroup> builder)
         {
-            builder.ToTable("cgroups");
+            builder.ToTable("CompanyGroups");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id)
                    .IsRequired()
@@ -26,11 +26,7 @@ namespace Company_ERP.Configurations
                    .IsRequired()
                    .HasDefaultValueSql("GETUTCDATE()")
                    .ValueGeneratedOnAdd()
-                   .HasColumnName("created_date");
-            builder.HasMany(x => x.Companies)
-                   .WithOne(x => x.CGroup)
-                   .HasForeignKey(x => x.CGroupId)
-                   .OnDelete(DeleteBehavior.Cascade);            
+                   .HasColumnName("created_date");                     
         }
     }
 

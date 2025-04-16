@@ -16,7 +16,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(buil
 
 //DI
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
-builder.Services.AddScoped<ICGroupService, CGroupService>();
+builder.Services.AddScoped<ICompanyGroupService, CompanyGroupService>();
 builder.Services.AddScoped<ICompanyService, CompanyService>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 

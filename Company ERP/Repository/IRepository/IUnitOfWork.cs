@@ -4,7 +4,7 @@ namespace Company_ERP.Repository.IRepository
 {
     public interface IUnitOfWork
     {
-       ICGroupRepository CGroup { get; }
+       ICompanyGroupRepository CompanyGroup { get; }
         ICompanyRepository Company { get; }
         void Save();
 

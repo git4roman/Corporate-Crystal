@@ -5,40 +5,40 @@ using Company_ERP.Services.IServices;
 
 namespace Company_ERP.Services
 {
-    public class CGroupService : ICGroupService
+    public class CompanyGroupService : ICompanyGroupService
     {
-        private readonly IRepository<CGroup> _groupRepo;
+        private readonly IRepository<CompanyGroup> _groupRepo;
         private readonly IUnitOfWork _unitOfWork;
 
-        public CGroupService(IRepository<CGroup> groupRepo, IUnitOfWork unitOfWork)
+        public CompanyGroupService(IRepository<CompanyGroup> groupRepo, IUnitOfWork unitOfWork)
         {
             _groupRepo = groupRepo;
             _unitOfWork = unitOfWork;
         }
 
-        public IEnumerable<CGroup> GetAll()
+        public IEnumerable<CompanyGroup> GetAll()
         {
-            return _unitOfWork.CGroup.GetAll(includeProperties: "Companies");
+            return _unitOfWork.CompanyGroup.GetAll(includeProperties: "Companies");
         }
 
-        public CGroup Get(int id)
+        public CompanyGroup Get(int id)
         {
             return _groupRepo.Get(x => x.Id == id, "Companies,Companies.Branches");
         }
 
-        public void Add(CGroup cgroup)
+        public void Add(CompanyGroup cgroup)
         {
-            _unitOfWork.CGroup.Add(cgroup);
+            _unitOfWork.CompanyGroup.Add(cgroup);
 
         }
 
         public void Delete(int id)
         {
-            var group =_unitOfWork.CGroup.Get(x => x.Id == id);
+            var group =_unitOfWork.CompanyGroup.Get(x => x.Id == id);
             if (group != null)
             {
-                _unitOfWork.CGroup.Remove(group);
-                _unitOfWork.CGroup.Save();
+                _unitOfWork.CompanyGroup.Remove(group);
+                _unitOfWork.CompanyGroup.Save();
             }
         }
 
@@ -47,9 +47,9 @@ namespace Company_ERP.Services
             _unitOfWork.Save();
         }
 
-        public void Update(CGroup cGroup)
+        public void Update(CompanyGroup cGroup)
         {
-            _unitOfWork.CGroup.Update(cGroup);
+            _unitOfWork.CompanyGroup.Update(cGroup);
             _unitOfWork.Save();
         }
 

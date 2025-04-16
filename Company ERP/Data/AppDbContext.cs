@@ -14,10 +14,10 @@ namespace Company_ERP.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Branch> Branches { get; set; }
         public DbSet<Company> Companies { get; set; }
-        public DbSet<CGroup> CGroups { get; set; }
+        public DbSet<CompanyGroup> CompanyGroups { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfiguration(new CGroupConfig());
+            modelBuilder.ApplyConfiguration(new CompanyGroupConfig());
             modelBuilder.ApplyConfiguration(new CompanyConfig());
             modelBuilder.ApplyConfiguration(new BranchConfig());
             modelBuilder.ApplyConfiguration(new UserConfig());

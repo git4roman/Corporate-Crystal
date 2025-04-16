@@ -18,7 +18,7 @@ namespace Company_ERP.Services
 
         public IEnumerable<Company> GetAll(int id)
         {
-            return _unitOfWork.Company.GetAll(c=>c.CGroupId==id,includeProperties: "Branches");
+            return _unitOfWork.Company.GetAll(c=>c.CompanyGroupId==id,includeProperties: "Branches");
         }
 
         public Company Get(int id)

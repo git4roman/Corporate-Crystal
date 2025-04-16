@@ -9,9 +9,9 @@ namespace Company_ERP.Controllers
     public class DashboardController : Controller
     {
         // GET: CGroupController
-        private readonly ICGroupService _cGroupService;
+        private readonly ICompanyGroupService _cGroupService;
         private readonly ICompanyService _companyService;
-        public DashboardController(ICGroupService cGroupService, ICompanyService companyService) {
+        public DashboardController(ICompanyGroupService cGroupService, ICompanyService companyService) {
             _cGroupService = cGroupService;
             _companyService = companyService;
         }
@@ -35,7 +35,7 @@ namespace Company_ERP.Controllers
         }
 
         [HttpPost]
-        public IActionResult CreateCGroup(CGroup cgroup)
+        public IActionResult CreateCGroup(CompanyGroup cgroup)
         {
 
             _cGroupService.Add(cgroup);
@@ -61,7 +61,7 @@ namespace Company_ERP.Controllers
         }
 
         [HttpPost]
-        public IActionResult UpdateCGroup(CGroup cgroup)
+        public IActionResult UpdateCGroup(CompanyGroup cgroup)
         {
             _cGroupService.Update(cgroup);
             //_cGroupService.SaveChanges();
@@ -86,7 +86,7 @@ namespace Company_ERP.Controllers
         public IActionResult CreateCompany([FromForm] Company company)
         {
             _companyService.Add(company);
-            ViewBag.cGroupId = company.CGroupId;
+            ViewBag.cGroupId = company.CompanyGroupId;
             return View("GoBack");
             //return RedirectToAction("Company");
             //return Json(new { msg = "Success" });
@@ -97,7 +97,7 @@ namespace Company_ERP.Controllers
         {
             var company = _companyService.Get(id);
             _companyService.Delete(id);
-            ViewBag.cGroupId = company.CGroupId;
+            ViewBag.cGroupId = company.CompanyGroupId;
             return View("GoBack");
         }
         [HttpGet]

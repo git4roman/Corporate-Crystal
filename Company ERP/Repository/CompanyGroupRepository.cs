@@ -4,15 +4,15 @@ using Company_ERP.Repository.IRepository;
 
 namespace Company_ERP.Repository
 {
-    public class CGroupRepository : Repository<CGroup>, ICGroupRepository
+    public class CompanyGroupRepository : Repository<CompanyGroup>, ICompanyGroupRepository
     {
         private readonly AppDbContext _context;
-        public CGroupRepository(AppDbContext context) : base(context)
+        public CompanyGroupRepository(AppDbContext context) : base(context)
         {
             _context = context;
         }
 
-        public void Update(CGroup cGroup)
+        public void Update(CompanyGroup cGroup)
         {
             _context.Update(cGroup);
         }
