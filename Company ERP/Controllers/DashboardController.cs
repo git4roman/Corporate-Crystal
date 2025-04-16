@@ -34,16 +34,16 @@ namespace Company_ERP.Controllers
             return View();
         }
 
-        [HttpPost]
-        public IActionResult CreateCGroup(CompanyGroup cgroup)
-        {
+        //[HttpPost]
+        //public IActionResult CreateCGroup(CompanyGroup cgroup)
+        //{
 
-            _cGroupService.Add(cgroup);
-            _cGroupService.GetAll();
-            _cGroupService.SaveChanges();
-            //return Json(new { msg = "Successfully Created CGroup" });
-            return RedirectToAction("GetAllCGroups");
-        }
+        //    _cGroupService.Add(cgroup);
+        //    _cGroupService.GetAll();
+        //    _cGroupService.SaveChanges();
+        //    //return Json(new { msg = "Successfully Created CGroup" });
+        //    return RedirectToAction("GetAllCGroups");
+        //}
 
         [HttpGet]
         public IActionResult DeleteCGroup(int id)
@@ -60,13 +60,13 @@ namespace Company_ERP.Controllers
             return View(cGroup);
         }
 
-        [HttpPost]
-        public IActionResult UpdateCGroup(CompanyGroup cgroup)
-        {
-            _cGroupService.Update(cgroup);
-            //_cGroupService.SaveChanges();
-            return RedirectToAction("GetAllCGroups");
-        }
+        //[HttpPost]
+        //public IActionResult UpdateCGroup(CompanyGroup cgroup)
+        //{
+        //    _cGroupService.Update(cgroup);
+        //    //_cGroupService.SaveChanges();
+        //    return RedirectToAction("GetAllCGroups");
+        //}
 
         [HttpPost]
         public IActionResult Company(int Id)

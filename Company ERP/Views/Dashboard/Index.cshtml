@@ -1,6 +1,6 @@
 ﻿@{
     ViewData["Title"] = "Dashboard";
-    Layout = null; // use your layout if needed
+    // Layout = null; 
 }
 
 <!DOCTYPE html>
@@ -13,11 +13,7 @@
 </head>
 <body class="bg-light">
 
-    <div class="d-flex">
-        <!-- Sidebar -->
-        <div style="width: 250px;">
-            @await Html.PartialAsync("_BigSidebar")
-        </div>
+    <div class="d-flex">      
 
         <!-- Main Content -->
         <div class="flex-grow-1 p-4">

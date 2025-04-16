@@ -1,0 +1,32 @@
+﻿@using Company_ERP.ViewModel.CompanyGroup
+@model CompanyGroupUpdateViewModel
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-white">
+            <h2 class="mb-0">Update the CGroup</h2>
+        </div>
+
+        <div class="card-body">
+            <form action="/companygroup/update" method="post">
+                <input hidden asp-for="Id" value="@Model.Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-bold">Name</label>
+                    <input asp-for="Name" value="@Model.Name" class="form-control" required>
+                    <span asp-validation-for="Name" class="invalid-feedback"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Location" class="form-label fw-bold">Location</label>
+                    <input asp-for="Location" value="@Model.Location" class="form-control" required>
+                    <span asp-validation-for="Location" class="invalid-feedback"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Update CGroup
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

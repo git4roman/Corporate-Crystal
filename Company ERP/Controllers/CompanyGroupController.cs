@@ -1,6 +1,7 @@
 ﻿using Company_ERP.Data;
 using Company_ERP.Repository.IRepository;
 using Company_ERP.Services.IServices;
+using Company_ERP.ViewModel.CompanyGroup;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Company_ERP.Controllers
@@ -23,5 +24,42 @@ namespace Company_ERP.Controllers
             var companyGroups = _dbContext.CompanyGroups.ToList();
             return View(companyGroups);
         }
+        
+
+        [HttpPost]
+        public IActionResult Create(CompanyGroupCreateViewModel companyGroupCreate)
+        {
+            _companyGroupService.Add(companyGroupCreate);
+            return RedirectToAction("Index");
+        }
+        [HttpGet]
+
+        public IActionResult Update(int id)
+        {
+            var companygroup = _dbContext.CompanyGroups.FirstOrDefault(cg => cg.Id == id);
+            var companygroupedit = new CompanyGroupUpdateViewModel
+            {
+                Id= id,
+                Name=companygroup.Name,
+                Location=companygroup.Location
+            };
+            return View(companygroupedit);
+        }
+
+        [HttpPost]
+        public IActionResult Update(CompanyGroupUpdateViewModel companyGroupUpdate)
+        {
+            _companyGroupService.Update(companyGroupUpdate);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            _companyGroupService.Delete(id);
+            //return Json(new { msg = $"Successfully deleted Item with id: {id}" });
+            return RedirectToAction("Index");
+        }
+
     }
 }

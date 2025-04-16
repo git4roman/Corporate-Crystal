@@ -1,4 +1,5 @@
 ﻿using Company_ERP.Models;
+using Company_ERP.ViewModel.CompanyGroup;
 
 namespace Company_ERP.Services.IServices
 {
@@ -6,9 +7,9 @@ namespace Company_ERP.Services.IServices
     {
         IEnumerable<CompanyGroup> GetAll();
         CompanyGroup Get(int id);
-        void Add(CompanyGroup cgroup);
+        void Add(CompanyGroupCreateViewModel companyGroupCreate);
         void Delete(int id);
-        void Update(CompanyGroup cGroup);
+        void Update(CompanyGroupUpdateViewModel companyGroupUpdate);
         void SaveChanges();
     }
 }

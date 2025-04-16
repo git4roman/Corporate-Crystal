@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Company_ERP.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250413071239_CompanyGroupRestrict")]
-    partial class CompanyGroupRestrict
+    [Migration("20250416093434_CompanyGroup")]
+    partial class CompanyGroup
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -64,7 +64,45 @@ namespace Company_ERP.Migrations
                     b.ToTable("branches", (string)null);
                 });
 
-            modelBuilder.Entity("Company_ERP.Models.CGroup", b =>
+            modelBuilder.Entity("Company_ERP.Models.Company", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompanyGroupId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_group_id");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_date")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("location");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("company_name");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyGroupId");
+
+                    b.ToTable("companies", (string)null);
+                });
+
+            modelBuilder.Entity("Company_ERP.Models.CompanyGroup", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -94,45 +132,7 @@ namespace Company_ERP.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("cgroups", (string)null);
-                });
-
-            modelBuilder.Entity("Company_ERP.Models.Company", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("id");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CGroupId")
-                        .HasColumnType("int")
-                        .HasColumnName("c_group_id");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasColumnName("created_date")
-                        .HasDefaultValueSql("GETUTCDATE()");
-
-                    b.Property<string>("Location")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)")
-                        .HasColumnName("location");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
-                        .HasColumnName("company_name");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CGroupId");
-
-                    b.ToTable("companies", (string)null);
+                    b.ToTable("company_groups", (string)null);
                 });
 
             modelBuilder.Entity("Company_ERP.Models.User", b =>
@@ -194,9 +194,9 @@ namespace Company_ERP.Migrations
             modelBuilder.Entity("Company_ERP.Models.Branch", b =>
                 {
                     b.HasOne("Company_ERP.Models.Company", "Company")
-                        .WithMany("Branches")
+                        .WithMany()
                         .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Company");
@@ -204,13 +204,13 @@ namespace Company_ERP.Migrations
 
             modelBuilder.Entity("Company_ERP.Models.Company", b =>
                 {
-                    b.HasOne("Company_ERP.Models.CGroup", "CGroup")
-                        .WithMany("Companies")
-                        .HasForeignKey("CGroupId")
+                    b.HasOne("Company_ERP.Models.CompanyGroup", "CompanyGroup")
+                        .WithMany()
+                        .HasForeignKey("CompanyGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("CGroup");
+                    b.Navigation("CompanyGroup");
                 });
 
             modelBuilder.Entity("Company_ERP.Models.User", b =>
@@ -227,16 +227,6 @@ namespace Company_ERP.Migrations
             modelBuilder.Entity("Company_ERP.Models.Branch", b =>
                 {
                     b.Navigation("Users");
-                });
-
-            modelBuilder.Entity("Company_ERP.Models.CGroup", b =>
-                {
-                    b.Navigation("Companies");
-                });
-
-            modelBuilder.Entity("Company_ERP.Models.Company", b =>
-                {
-                    b.Navigation("Branches");
                 });
 #pragma warning restore 612, 618
         }

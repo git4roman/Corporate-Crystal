@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Company_ERP.Migrations
 {
     /// <inheritdoc />
-    public partial class IntialDataBase : Migration
+    public partial class CompanyGroup : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "cgroups",
+                name: "company_groups",
                 columns: table => new
                 {
                     group_id = table.Column<int>(type: "int", maxLength: 100, nullable: false)
@@ -23,7 +23,7 @@ namespace Company_ERP.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_cgroups", x => x.group_id);
+                    table.PrimaryKey("PK_company_groups", x => x.group_id);
                 });
 
             migrationBuilder.CreateTable(
@@ -35,17 +35,17 @@ namespace Company_ERP.Migrations
                     company_name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     location = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     created_date = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETUTCDATE()"),
-                    c_group_id = table.Column<int>(type: "int", nullable: false)
+                    company_group_id = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_companies", x => x.id);
                     table.ForeignKey(
-                        name: "FK_companies_cgroups_c_group_id",
-                        column: x => x.c_group_id,
-                        principalTable: "cgroups",
+                        name: "FK_companies_company_groups_company_group_id",
+                        column: x => x.company_group_id,
+                        principalTable: "company_groups",
                         principalColumn: "group_id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -67,7 +67,7 @@ namespace Company_ERP.Migrations
                         column: x => x.company_id,
                         principalTable: "companies",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -101,9 +101,9 @@ namespace Company_ERP.Migrations
                 column: "company_id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_companies_c_group_id",
+                name: "IX_companies_company_group_id",
                 table: "companies",
-                column: "c_group_id");
+                column: "company_group_id");
 
             migrationBuilder.CreateIndex(
                 name: "IX_users_branch_id",
@@ -124,7 +124,7 @@ namespace Company_ERP.Migrations
                 name: "companies");
 
             migrationBuilder.DropTable(
-                name: "cgroups");
+                name: "company_groups");
         }
     }
 }
