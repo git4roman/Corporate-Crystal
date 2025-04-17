@@ -12,5 +12,7 @@ namespace Company_ERP.ViewModel.CompanyGroup
         [Required(ErrorMessage = "Location is required.")]
         public string Location { get; set; }
 
+        
+
     }
 }

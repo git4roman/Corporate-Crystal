@@ -68,13 +68,13 @@ namespace Company_ERP.Controllers
         //    return RedirectToAction("GetAllCGroups");
         //}
 
-        [HttpPost]
-        public IActionResult Company(int Id)
-        {
-            var companies= _companyService.GetAll(Id);
-            ViewBag.cGroupId = Id;
-            return View("IndexCompany", companies);
-        }
+        //[HttpPost]
+        //public IActionResult Company(int Id)
+        //{
+        //    var companies= _companyService.GetAll(Id);
+        //    ViewBag.cGroupId = Id;
+        //    return View("IndexCompany", companies);
+        //}
         
         [HttpPost]
         public IActionResult CompanyView([FromForm]int Id)
@@ -82,30 +82,30 @@ namespace Company_ERP.Controllers
             ViewBag.cGroupId = Id;
             return View("CreateCompany");
         }
-        [HttpPost]
-        public IActionResult CreateCompany([FromForm] Company company)
-        {
-            _companyService.Add(company);
-            ViewBag.cGroupId = company.CompanyGroupId;
-            return View("GoBack");
-            //return RedirectToAction("Company");
-            //return Json(new { msg = "Success" });
-        }
+        //[HttpPost]
+        //public IActionResult CreateCompany([FromForm] Company company)
+        //{
+        //    _companyService.Add(company);
+        //    ViewBag.cGroupId = company.CompanyGroupId;
+        //    return View("GoBack");
+        //    //return RedirectToAction("Company");
+        //    //return Json(new { msg = "Success" });
+        //}
 
-        [HttpGet]
-        public IActionResult CompanyDelete([FromRoute] int id)
-        {
-            var company = _companyService.Get(id);
-            _companyService.Delete(id);
-            ViewBag.cGroupId = company.CompanyGroupId;
-            return View("GoBack");
-        }
-        [HttpGet]
-        public IActionResult GetCompanies([FromRoute] int id)
-        {
-           var companies= _companyService.GetAll(id);
-            return Json(new{ companies });
-        }
+        //[HttpGet]
+        //public IActionResult CompanyDelete([FromRoute] int id)
+        //{
+        //    var company = _companyService.Get(id);
+        //    _companyService.Delete(id);
+        //    ViewBag.cGroupId = company.CompanyGroupId;
+        //    return View("GoBack");
+        //}
+        //[HttpGet]
+        //public IActionResult GetCompanies([FromRoute] int id)
+        //{
+        //   var companies= _companyService.GetAll(id);
+        //    return Json(new{ companies });
+        //}
 
         [HttpGet]
         public IActionResult UpdateCompany([FromRoute] int id)
@@ -113,12 +113,12 @@ namespace Company_ERP.Controllers
             ViewBag.id = id;
             return View("UpdateCompany");
         }
-        [HttpPost]
-        public IActionResult UpdateCompany([FromForm] Company company)
-        {
-            _companyService.Update(company);
-            return View("GoBack");
-        }
+        //[HttpPost]
+        //public IActionResult UpdateCompany([FromForm] Company company)
+        //{
+        //    _companyService.Update(company);
+        //    return View("GoBack");
+        //}
 
 
     }

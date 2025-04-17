@@ -56,7 +56,6 @@ namespace Company_ERP.Controllers
             }
         }
         [HttpGet]
-
         public IActionResult Update(int id)
         {
             var companygroup = _dbContext.CompanyGroups.FirstOrDefault(cg => cg.Id == id);

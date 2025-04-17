@@ -1,14 +1,13 @@
 ﻿using Company_ERP.Models;
+using Company_ERP.ViewModel.Company;
 
 namespace Company_ERP.Services.IServices
 {
     public interface ICompanyService
     {
-        IEnumerable<Company> GetAll(int id);
-        Company Get(int id);
-        void Add(Company company);
+        void Add(CompanyCreateViewModel company);
         void Delete(int id);
-        void Update(Company company);
+        void Update(CompanyUpdateViewModel company);
         void SaveChanges();
     }
 }
