@@ -1,60 +1,15 @@
 ﻿@model List<CompanyGroup>
-@{
-    Layout = null;
-}
-
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8" />
-    <title>Company Groups</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
-</head>
 <body class="bg-light">
+      
 
-    <div class="d-flex">
-        <!-- Sidebar -->
-        <div style="width: 250px;">
-            @await Html.PartialAsync("_BigSidebar")
-        </div>
-
-        <!-- Main Content -->
         <div class="flex-grow-1 p-4">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h3 class="fw-bold">Company Groups</h3>
-                <button class="btn btn-primary" onclick="toggleForm()">
+                <a class="btn btn-primary" href="/companygroup/create">
                     <i class="bi bi-plus-circle me-1"></i> Add New
-                </button>
+                </a>
             </div>
 
-            <!-- Hidden Add Form Styled as a Card -->
-            <div id="addForm" class="card p-4 mb-4 mx-auto shadow-sm" style="display: none; max-width: 600px;">
-                <h5 class="card-title mb-3">Add New Company Group</h5>
-                <form action="/companygroup/Create" method="post">
-                    <div class="form-group mb-3">
-                        <label for="groupName" class="form-label">Group Name</label>
-                        <input type="text" class="form-control" id="groupName" name="Name" required />
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label for="location" class="form-label">Location</label>
-                        <input type="text" class="form-control" id="location" name="Location" required />
-                    </div>
-
-                    <div class="text-end">
-                        <button type="submit" class="btn btn-success">
-                            <i class="bi bi-plus-lg"></i> Add Group
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-
-            <!-- Table of Company Groups -->
             <table class="table table-striped table-bordered align-middle">
                 <thead class="table-dark">
                     <tr>
@@ -77,7 +32,7 @@
                                     <a href="/companygroup/Update/@item.Id" class="btn btn-sm btn-warning me-2">
                                         <i class="bi bi-pencil-square"></i> Edit
                                     </a>
-                                    <a href="/companyGroup/delete/@item.Id" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this group?');">
+                                <a href="/companygroup/delete/@item.Id" class="btn btn-sm btn-danger" onclick="confirmDelete(event, '/companygroup/delete/@item.Id')">
                                         <i class="bi bi-trash"></i> Delete
                                     </a>
                                 </td>
@@ -93,16 +48,24 @@
                 </tbody>
             </table>
         </div>
-    </div>
-
-
-
-    <!-- Toggle Form Script -->
     <script>
-        function toggleForm() {
-            const form = document.getElementById('addForm');
-            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        function confirmDelete(event, deleteUrl) {
+            event.preventDefault(); 
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = deleteUrl;
+                }
+            });
         }
     </script>
+
 </body>
-</html>
