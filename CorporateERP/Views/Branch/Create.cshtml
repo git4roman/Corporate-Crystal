@@ -1,0 +1,40 @@
+﻿@using CorporateERP.ViewModel.Branch
+@model BranchCreateViewModel
+
+<body class="bg-light">
+    <div class="container py-5">
+        <h3 class="mb-4">Add New Branch</h3>
+
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Enter a name for your Branch" />
+                <span asp-validation-for="Name" class="text-danger" id="nameErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Location" class="form-label"></label>
+                <input asp-for="Location" class="form-control" placeholder="Enter a Location for your Branch" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CompanyId" class="form-label">Company Group</label>
+                <select asp-for="CompanyId" asp-items="Model.Companies" class="form-select">
+                    <option disabled selected value="">-- Select Company --</option>
+                </select>
+                <span asp-validation-for="CompanyId" class="text-danger"></span>
+            </div>
+
+
+            <div class="d-flex justify-content-between">
+                <a href="/branch" class="btn btn-danger">Back</a>
+                <button type="submit" class="btn btn-success">Add</button>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
