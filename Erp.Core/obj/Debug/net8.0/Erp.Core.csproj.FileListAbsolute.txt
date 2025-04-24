@@ -1,0 +1,11 @@
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\bin\Debug\net8.0\Erp.Core.deps.json
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\bin\Debug\net8.0\Erp.Core.dll
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\bin\Debug\net8.0\Erp.Core.pdb
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\obj\Debug\net8.0\Erp.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\obj\Debug\net8.0\Erp.Core.AssemblyInfoInputs.cache
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\obj\Debug\net8.0\Erp.Core.AssemblyInfo.cs
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\obj\Debug\net8.0\Erp.Core.csproj.CoreCompileInputs.cache
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\obj\Debug\net8.0\Erp.Core.dll
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\obj\Debug\net8.0\refint\Erp.Core.dll
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\obj\Debug\net8.0\Erp.Core.pdb
+D:\VS Code\dotnet\Company ERP\erp-roman\Erp.Core\obj\Debug\net8.0\ref\Erp.Core.dll

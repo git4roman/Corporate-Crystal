@@ -1,0 +1,40 @@
+﻿@using CorporateERP.ViewModel.Company
+@model CompanyCreateViewModel
+
+<body class="bg-light">
+    <div class="container py-5">
+        <h3 class="mb-4">Add New Company</h3>
+
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Enter a name for your Company" />
+                <span asp-validation-for="Name" class="text-danger" id="nameErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Location" class="form-label"></label>
+                <input asp-for="Location" class="form-control" placeholder="Enter a Location for your Company" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CompanyGroupId" class="form-label">Company Group</label>
+                <select asp-for="CompanyGroupId" asp-items="Model.CompanyGroups" class="form-select">
+                    <option disabled selected value="">-- Select Company Group --</option>
+                </select>
+                <span asp-validation-for="CompanyGroupId" class="text-danger"></span>
+            </div>
+
+
+            <div class="d-flex justify-content-between">
+                <a href="/company" class="btn btn-danger">Back</a>
+                <button type="submit" class="btn btn-success">Add</button>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>

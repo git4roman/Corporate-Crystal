@@ -1,0 +1,11 @@
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\obj\Debug\net9.0\CorporateERP.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\obj\Debug\net9.0\CorporateERP.Core.AssemblyInfoInputs.cache
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\obj\Debug\net9.0\CorporateERP.Core.AssemblyInfo.cs
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\obj\Debug\net9.0\CorporateERP.Core.csproj.CoreCompileInputs.cache
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\bin\Debug\net9.0\CorporateERP.Core.deps.json
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\bin\Debug\net9.0\CorporateERP.Core.dll
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\bin\Debug\net9.0\CorporateERP.Core.pdb
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\obj\Debug\net9.0\CorporateERP.Core.dll
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\obj\Debug\net9.0\refint\CorporateERP.Core.dll
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\obj\Debug\net9.0\CorporateERP.Core.pdb
+D:\VS Code\dotnet\Company ERP\erp-roman\CorporateERP.Core\obj\Debug\net9.0\ref\CorporateERP.Core.dll

@@ -1,0 +1,113 @@
+﻿@using CorporateERP.ViewModel.Branch
+@model BranchUpdateViewModel
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-white">
+            <h2 class="mb-0">Update the Branch</h2>
+        </div>
+
+        <div class="card-body">
+            <form id="updateCompanyForm" action="/branch/update" method="post">
+                <input hidden asp-for="Id" value="@Model.Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-bold">Name</label>
+                    <input asp-for="Name" value="@Model.Name" class="form-control" required id="Name">
+                    <span asp-validation-for="Name" class="invalid-feedback"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Location" class="form-label fw-bold">Location</label>
+                    <input asp-for="Location" value="@Model.Location" class="form-control" required id="Location">
+                    <span asp-validation-for="Location" class="invalid-feedback"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CompanyId" class="form-label">Company Group</label>
+                    <select asp-for="CompanyId" asp-items="Model.Companies" class="form-select">
+                        <option value="">-- Select a Company --</option>
+                    </select>
+                    <span asp-validation-for="CompanyId" class="text-danger"></span>
+                </div>
+
+
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Update CGroup
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("updateCompanyForm");
+            const nameInput = document.getElementById("Name");
+            const locationInput = document.getElementById("Location");
+
+            const nameErrorSpan = document.getElementById("nameErrorSpan");
+            const locationErrorSpan = document.getElementById("locationErrorSpan");
+
+            form.addEventListener("submit", function (e) {
+                let isValid = true;
+                const name = nameInput.value.trim();
+                const location = locationInput.value.trim();
+
+                // Clear previous error messages
+                nameErrorSpan.innerText = "";
+                locationErrorSpan.innerText = "";
+
+                // Name validation
+                if (name === "") {
+                    isValid = false;
+                    nameErrorSpan.innerText = "Branch  Name is required.";
+                } else if (/\d/.test(name)) {  // Check if name contains numbers first
+                    isValid = false;
+                    nameErrorSpan.innerText = "Name must not contain numbers.";
+                } else if (name.length < 6) {  // Then check if name is too short
+                    isValid = false;
+                    nameErrorSpan.innerText = "Name must be at least 6 characters long.";
+                }
+
+                // Location validation
+                if (location === "") {
+                    isValid = false;
+                    locationErrorSpan.innerText = "Location is required.";
+                }
+
+                if (!isValid) {
+                    e.preventDefault(); // Prevent form submission if validation fails
+                }
+            });
+
+            // Toastify for TempData success/error only
+            const success = '@TempData["ToastSuccess"]';
+            const error = '@TempData["ToastError"]';
+
+            if (success) {
+                Toastify({
+                    text: success,
+                    duration: 4000,
+                    close: true,
+                    gravity: "top",
+                    position: "right",
+                    backgroundColor: "#198754"
+                }).showToast();
+            }
+
+            if (error) {
+                Toastify({
+                    text: error,
+                    duration: 4000,
+                    close: true,
+                    gravity: "top",
+                    position: "right",
+                    backgroundColor: "#dc3545"
+                }).showToast();
+            }
+        });
+    </script>
+}
