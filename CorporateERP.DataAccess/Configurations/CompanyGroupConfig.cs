@@ -11,35 +11,35 @@ namespace CorporateERP.Configurations
             builder.ToTable("company_groups");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id)
-                   .IsRequired()
-                   .HasMaxLength(100)
-                   .HasColumnName("group_id");
+                .IsRequired()
+                .HasColumnName("group_id");
             builder.Property(x => x.Name)
-                   .IsRequired()
-                   .HasMaxLength(100)
-                   .HasColumnName("group_name");
+                .IsRequired()
+                .HasMaxLength(100)
+                .HasColumnName("group_name");
             builder.Property(x => x.Location)
-                   .IsRequired()
-                   .HasMaxLength(200)
-                   .HasColumnName("location");
+                .IsRequired()
+                .HasMaxLength(200)
+                .HasColumnName("location");
+            builder.Property(x => x.Status)
+                .IsRequired()
+                .HasMaxLength(50)
+                .HasColumnName("status");
+            // MySQL compatible date handling
             builder.Property(x => x.CreatedDate)
-    .HasConversion(
-        v => v.ToDateTime(TimeOnly.MinValue),
-        v => DateOnly.FromDateTime(v))
-    .HasColumnType("date")  // Use date type for CreatedDate
-    .HasDefaultValueSql("CONVERT(date, GETUTCDATE())")  // Explicitly convert to date type
-    .ValueGeneratedOnAdd()
-    .HasColumnName("date_only");
+                .HasConversion(
+                    v => v.ToDateTime(TimeOnly.MinValue),
+                    v => DateOnly.FromDateTime(v))
+                .HasColumnType("date")
+                .HasColumnName("date_only");
 
+            // MySQL compatible time handling
             builder.Property(x => x.CreatedTime)
                 .HasConversion(
-                    v => v.ToTimeSpan(),  // Simplified conversion to TimeSpan
-                    v => TimeOnly.FromTimeSpan(v))  // From TimeSpan to CreatedTime
-                .HasColumnType("time")  // Use time type for CreatedTime
-                .HasDefaultValueSql("CONVERT(time, GETUTCDATE())")
-                .ValueGeneratedOnAdd()
+                    v => v.ToTimeSpan(),
+                    v => TimeOnly.FromTimeSpan(v))
+                .HasColumnType("time")
                 .HasColumnName("time_only");
-
         }
     }
 

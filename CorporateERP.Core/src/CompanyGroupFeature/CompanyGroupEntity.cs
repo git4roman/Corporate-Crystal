@@ -19,9 +19,9 @@ namespace CorporateERP.Core.src.CompanyGroupFeature
             Name = name;
             Location = location;
             Status=Active;
-            CreatedDate=DateOnly.FromDateTime(DateTime.Now);
+            CreatedDate = DateOnly.FromDateTime(DateTime.Now);
             CreatedTime = TimeOnly.FromDateTime(DateTime.Now);
-         }
+        }
         public int Id   { get; protected set; }
         public string Name { get; set; }
         public string Location { get; set; }
