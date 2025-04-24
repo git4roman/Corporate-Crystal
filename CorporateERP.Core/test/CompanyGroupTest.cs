@@ -10,9 +10,19 @@ namespace CorporateERP.Core.test
 {
     public class CompanyGroupTest
     {
-        public CompanyGroupTest()
+        public class TestCompanyGroupEntity : CompanyGroupEntity
         {
+            public TestCompanyGroupEntity() : base()
+            {
 
+            }
+        }
+
+        [Fact]
+        public void test_ProtectedCompanyGroupConstructor_CanBeUsed()
+        {
+            var derived = new TestCompanyGroupEntity();
+            Assert.NotNull(derived);
         }
 
         [Fact]
@@ -20,10 +30,8 @@ namespace CorporateERP.Core.test
         public void test_WhenCompanyGroupIsActivated_StatusShouldBeActive()
         {
             var x = new CompanyGroupEntity("x", "l");
-            x.Activate();
             Assert.True(x.IsActive());
             Assert.Equal(CompanyGroupEntity.Active, x.Status);
-
         }
 
 
@@ -33,9 +41,21 @@ namespace CorporateERP.Core.test
             var n = "name";
             var l = "location";
             var x = new CompanyGroupEntity(n, l);
+            x.Activate();
             Assert.Equal(x.Name, n);
             Assert.Equal(x.Location, l);
             Assert.True(x.IsActive());
         }
+
+        [Fact]
+        public void test_WhenCompanyGroupIsDeactivated_CompanyGroupStatusShouldBeInActive()
+        {
+            var n = "name";
+            var l = "location";
+            var x = new CompanyGroupEntity(name: n, location: l);
+            x.Deactivate();
+            Assert.False(x.IsActive());
+        }
+        
     }
 }

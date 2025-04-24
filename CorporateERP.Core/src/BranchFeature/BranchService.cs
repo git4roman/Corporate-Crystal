@@ -23,10 +23,8 @@ namespace CorporateERP.Core.src.BranchFeature
         {
 
             var existing = await _branchRepository.GetById(id);
-            if (existing != null)
-            {
-                await _branchRepository.Delete(existing);
-            }
+            if (existing == null) throw new Exception($"Branch With Id:{id} not found");
+            await _branchRepository.Delete(existing);
         }
 
         public async Task<ICollection<BranchEntity>> GetAll()
@@ -43,6 +41,7 @@ namespace CorporateERP.Core.src.BranchFeature
         public async Task Update(BranchUpdateDto dto)
         {
             var existing = await _branchRepository.GetById(dto.Id);
+            if(existing==null) throw new Exception($"Branch With Id:{dto.Id} not found");
             existing.Name = dto.Name;
             existing.Location = dto.Location;
             existing.CompanyId = dto.CompanyId;

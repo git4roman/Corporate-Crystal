@@ -28,10 +28,10 @@ namespace CorporateERP.Core.src.Services
         public async Task Delete(int id)
         {
             var existing = await _companyRepository.GetById(id);
-            if (existing != null) {
-                await _companyRepository.Delete(existing);
+            if (existing == null) {
+            throw new Exception("ma eta service bata");
             }
-            //throw new Exception("ma eta service bata");
+                await _companyRepository.Delete(existing);
         }
 
         public async Task<ICollection<CompanyEntity>> GetAll()
@@ -42,7 +42,11 @@ namespace CorporateERP.Core.src.Services
 
         public async Task Update(CompanyUpdateDto dto)
         {
-            var existing = await _companyRepository.GetById(dto.Id); 
+            var existing = await _companyRepository.GetById(dto.Id);
+            if (existing == null)
+            {
+                throw new Exception($"Company With Id:{dto.Id} not found");
+            }
             existing.Name = dto.Name;
             existing.Location = dto.Location;
             existing.CompanyGroupId = dto.CompanyGroupId;

@@ -19,7 +19,7 @@ namespace CorporateERP.Configurations
                    .IsRequired()
                    .HasMaxLength(200)
                    .HasColumnName("location");
-            builder.Property(x => x.DateOnly)
+            builder.Property(x => x.CreatedDate)
     .HasConversion(
         v => v.ToDateTime(TimeOnly.MinValue),
         v => DateOnly.FromDateTime(v))
@@ -28,7 +28,7 @@ namespace CorporateERP.Configurations
     .ValueGeneratedOnAdd()
     .HasColumnName("date_only");
 
-            builder.Property(x => x.TimeOnly)
+            builder.Property(x => x.CreateTime)
                 .HasConversion(
                     v => v.ToTimeSpan(),  // Simplified conversion to TimeSpan
                     v => TimeOnly.FromTimeSpan(v))  // From TimeSpan to CreatedTime
