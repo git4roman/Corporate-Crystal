@@ -39,9 +39,27 @@ namespace CorporateERP.Core.src.CompanyGroupFeature
 
         }
 
+        public async Task Activate(int id)
+        {
+            var companyGroup = await _companyGroupRepository.GetById(id) ?? throw new CompanyGroupNotFoundException(id);
+            companyGroup.Activate();
+            _companyGroupRepository.Update(companyGroup);
+            // save changes asyc
+        }
+
+        public async Task Deactivate(int id)
+        {
+            var companyGroup = await _companyGroupRepository.GetById(id) ?? throw new CompanyGroupNotFoundException(id);
+            companyGroup.Deactivate();
+            _companyGroupRepository.Update(companyGroup);
+            // save cahgens asyc
+        }
+
         public async Task<ICollection<CompanyGroupEntity>> GetAll()
         {
             return await _companyGroupRepository.GetAll();
         }
+
+
     }
 }

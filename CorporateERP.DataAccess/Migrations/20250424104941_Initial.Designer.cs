@@ -3,7 +3,6 @@ using System;
 using CorporateERP.DataAccess.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
@@ -12,18 +11,16 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CorporateERP.DataAccess.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250422112715_StatusUpdate")]
-    partial class StatusUpdate
+    [Migration("20250424104941_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.4")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
-
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+                .HasAnnotation("ProductVersion", "8.0.0")
+                .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             modelBuilder.Entity("CorporateERP.Core.src.BranchFeature.BranchEntity", b =>
                 {
@@ -32,34 +29,32 @@ namespace CorporateERP.DataAccess.Migrations
                         .HasColumnType("int")
                         .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
                     b.Property<int>("CompanyId")
                         .HasColumnType("int");
 
-                    b.Property<DateOnly>("DateOnly")
-                        .ValueGeneratedOnAdd()
+                    b.Property<DateTime>("CreatedDate")
                         .HasColumnType("date")
-                        .HasColumnName("date_only")
-                        .HasDefaultValueSql("CONVERT(date, GETUTCDATE())");
+                        .HasColumnName("date_only");
+
+                    b.Property<TimeSpan>("CreatedTime")
+                        .HasColumnType("time")
+                        .HasColumnName("time_only");
 
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("varchar(100)")
                         .HasColumnName("location");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("varchar(100)")
                         .HasColumnName("name");
 
-                    b.Property<TimeOnly>("TimeOnly")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("time")
-                        .HasColumnName("time_only")
-                        .HasDefaultValueSql("CONVERT(time, GETUTCDATE())");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
@@ -72,39 +67,34 @@ namespace CorporateERP.DataAccess.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasMaxLength(100)
                         .HasColumnType("int")
                         .HasColumnName("group_id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
                     b.Property<DateTime>("CreatedDate")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("date")
-                        .HasColumnName("date_only")
-                        .HasDefaultValueSql("CONVERT(date, GETUTCDATE())");
+                        .HasColumnName("date_only");
 
                     b.Property<TimeSpan>("CreatedTime")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("time")
-                        .HasColumnName("time_only")
-                        .HasDefaultValueSql("CONVERT(time, GETUTCDATE())");
+                        .HasColumnName("time_only");
 
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)")
+                        .HasColumnType("varchar(200)")
                         .HasColumnName("location");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("varchar(100)")
                         .HasColumnName("group_name");
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("status");
 
                     b.HasKey("Id");
 
@@ -118,35 +108,33 @@ namespace CorporateERP.DataAccess.Migrations
                         .HasColumnType("int")
                         .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
                     b.Property<int>("CompanyGroupId")
                         .HasColumnType("int")
                         .HasColumnName("company_group_id");
 
-                    b.Property<DateTime>("DateOnly")
-                        .ValueGeneratedOnAdd()
+                    b.Property<DateTime>("CreatedDate")
                         .HasColumnType("date")
-                        .HasColumnName("date_only")
-                        .HasDefaultValueSql("CONVERT(date, GETUTCDATE())");
+                        .HasColumnName("date_only");
+
+                    b.Property<TimeSpan>("CreatedTime")
+                        .HasColumnType("time")
+                        .HasColumnName("time_only");
 
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)")
+                        .HasColumnType("varchar(100)")
                         .HasColumnName("location");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("varchar(100)")
                         .HasColumnName("company_name");
 
-                    b.Property<TimeSpan>("TimeOnly")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("time")
-                        .HasColumnName("time_only")
-                        .HasDefaultValueSql("CONVERT(time, GETUTCDATE())");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 

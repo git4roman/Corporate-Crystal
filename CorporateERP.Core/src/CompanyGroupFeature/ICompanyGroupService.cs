@@ -13,5 +13,8 @@ namespace CorporateERP.Core.src.CompanyGroupFeature
         Task Update(CompanyGroupUpdateDto dto);
         Task Delete(CompanyGroupEntity entity);
 
+        Task Activate(int id);
+        Task Deactivate(int id);
+
     }
 }

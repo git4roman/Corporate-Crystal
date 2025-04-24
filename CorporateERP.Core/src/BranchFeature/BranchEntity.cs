@@ -24,8 +24,8 @@ namespace CorporateERP.Core.src.BranchFeature
         public string Name { get; set; }
         public string Location { get; set; }
         public string Status { get; protected set; }
-        public DateOnly DateOnly { get; set; }
-        public TimeOnly TimeOnly { get; set; }
+        public DateOnly CreatedDate { get; set; }
+        public TimeOnly CreatedTime { get; set; }
         public int CompanyId { get; set; }
         public virtual CompanyEntity Company { get; set; }
 

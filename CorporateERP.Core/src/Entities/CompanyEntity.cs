@@ -29,7 +29,7 @@ namespace CorporateERP.Core.src.Entities
         public string Location { get; set; }
         public string Status { get; protected set; }
         public DateOnly CreatedDate { get; protected set; }
-        public TimeOnly CreateTime { get; protected set; }
+        public TimeOnly CreatedTime { get; protected set; }
         public int CompanyGroupId { get; set; }
         public virtual CompanyGroupEntity CompanyGroup {  get; set; }
         public void Activate()
