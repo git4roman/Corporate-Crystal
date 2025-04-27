@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using CorporateERP.Core.src.Entities;
+using CorporateERP.Core.src.CompanyFeature;
 
 namespace CorporateERP.Core.src.BranchFeature
 {
@@ -27,7 +27,7 @@ namespace CorporateERP.Core.src.BranchFeature
         public DateOnly CreatedDate { get; set; }
         public TimeOnly CreatedTime { get; set; }
         public int CompanyId { get; set; }
-        public virtual CompanyEntity Company { get; set; }
+        public CompanyEntity Company { get; set; }
 
         public void Activate()
         {

@@ -7,11 +7,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 //using CorporateERP.Repository.IRepository;
 using CorporateERP.DataAccess.Data;
-using CorporateERP.Core.src.Services;
-using CorporateERP.Core.src.Interfaces.Repositories;
 using CorporateERP.DataAccess.Repositories;
 using CorporateERP.Core.src.CompanyGroupFeature;
 using CorporateERP.Core.src.BranchFeature;
+using CorporateERP.Core.src.CompanyFeature;
+using CorporateERP.Core.src.RoleFeature;
 //using Erp.Core.CompanyGroupFeature;
 //using CorporateERP.Repository.Core;
 //using Erp.Core;
@@ -35,6 +35,9 @@ builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
 builder.Services.AddScoped<IBranchRepository, BranchRepository>();
 builder.Services.AddScoped<IBranchService, BranchService>();
 
+builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+builder.Services.AddScoped<IRoleService, RoleService>();
+
 
 var app = builder.Build();
 
@@ -53,8 +56,20 @@ app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllerRoute(
+        name: "areas",
+        pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
+    );
+
+    endpoints.MapControllerRoute(
+        name: "default",
+        pattern: "{controller=Home}/{action=Index}/{id?}"
+    );
+});
+
+
+
 
 app.Run();

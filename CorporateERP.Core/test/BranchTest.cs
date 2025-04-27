@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using CorporateERP.Core.src.BranchFeature;
-using CorporateERP.Core.src.Entities;
+using CorporateERP.Core.src.CompanyFeature;
 using Xunit;
 
 namespace CorporateERP.Core.test

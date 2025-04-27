@@ -1,0 +1,83 @@
+﻿@using CorporateERP.ViewModel.Role
+@model RoleCreateViewModel
+
+<body class="bg-light">
+    <div class="container py-5">
+        <h3 class="mb-4">Add New Role</h3>
+
+        <form id="createRoleForm" asp-area="Admin" asp-controller="Role" asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Role Name</label>
+                <input asp-for="@Model.Name" class="form-control" placeholder="Enter the role name" id="Name" type="text" />
+                <span asp-validation-for="Name" class="text-danger" id="nameErrorSpan"></span>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-area="Admin" asp-controller="Role" asp-action="Index" class="btn btn-danger">Back</a>
+                <button type="submit" class="btn btn-success">Add Role</button>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const form = document.getElementById("createRoleForm");
+                const nameInput = document.getElementById("Name");
+                const nameErrorSpan = document.getElementById("nameErrorSpan");
+
+                form.addEventListener("submit", function (e) {
+                    let isValid = true;
+                    const name = nameInput.value.trim();
+
+                    // Clear previous error messages
+                    nameErrorSpan.innerText = "";
+
+                    // Name validation
+                    if (name === "") {
+                        isValid = false;
+                        nameErrorSpan.innerText = "Role Name is required.";
+                    } else if (/\d/.test(name)) {  // Check if name contains numbers
+                        isValid = false;
+                        nameErrorSpan.innerText = "Role Name must not contain numbers.";
+                    } else if (name.length < 3) {  // Check if name is too short
+                        isValid = false;
+                        nameErrorSpan.innerText = "Role Name must be at least 3 characters long.";
+                    }
+
+                    if (!isValid) {
+                        e.preventDefault(); // Prevent form submission if validation fails
+                    }
+                });
+
+                // Toastify for TempData success/error only
+                const success = '@TempData["ToastSuccess"]';
+                const error = '@TempData["ToastError"]';
+
+                if (success) {
+                    Toastify({
+                        text: success,
+                        duration: 4000,
+                        close: true,
+                        gravity: "top",
+                        position: "right",
+                        backgroundColor: "#198754"
+                    }).showToast();
+                }
+
+                if (error) {
+                    Toastify({
+                        text: error,
+                        duration: 4000,
+                        close: true,
+                        gravity: "top",
+                        position: "right",
+                        backgroundColor: "#dc3545"
+                    }).showToast();
+                }
+            });
+        </script>
+
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>

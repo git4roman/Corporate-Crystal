@@ -27,7 +27,8 @@ namespace CorporateERP.DataAccess.Migrations
                         .HasColumnName("id");
 
                     b.Property<int>("CompanyId")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("company_id");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("date")
@@ -51,13 +52,59 @@ namespace CorporateERP.DataAccess.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)")
+                        .HasColumnName("status");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyId");
 
                     b.ToTable("branches", (string)null);
+                });
+
+            modelBuilder.Entity("CorporateERP.Core.src.CompanyFeature.CompanyEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    b.Property<int>("CompanyGroupId")
+                        .HasColumnType("int")
+                        .HasColumnName("company_group_id");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("date")
+                        .HasColumnName("date_only");
+
+                    b.Property<TimeSpan>("CreatedTime")
+                        .HasColumnType("time")
+                        .HasColumnName("time_only");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("location");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("company_name");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)")
+                        .HasColumnName("status");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyGroupId");
+
+                    b.ToTable("companies", (string)null);
                 });
 
             modelBuilder.Entity("CorporateERP.Core.src.CompanyGroupFeature.CompanyGroupEntity", b =>
@@ -98,51 +145,24 @@ namespace CorporateERP.DataAccess.Migrations
                     b.ToTable("company_groups", (string)null);
                 });
 
-            modelBuilder.Entity("CorporateERP.Core.src.Entities.CompanyEntity", b =>
+            modelBuilder.Entity("CorporateERP.Core.src.RoleFeature.RoleEntity", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("id");
-
-                    b.Property<int>("CompanyGroupId")
-                        .HasColumnType("int")
-                        .HasColumnName("company_group_id");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("date")
-                        .HasColumnName("date_only");
-
-                    b.Property<TimeSpan>("CreatedTime")
-                        .HasColumnType("time")
-                        .HasColumnName("time_only");
-
-                    b.Property<string>("Location")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("varchar(100)")
-                        .HasColumnName("location");
+                        .HasColumnType("int");
 
                     b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)")
-                        .HasColumnName("company_name");
-
-                    b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CompanyGroupId");
-
-                    b.ToTable("companies", (string)null);
+                    b.ToTable("Roles");
                 });
 
             modelBuilder.Entity("CorporateERP.Core.src.BranchFeature.BranchEntity", b =>
                 {
-                    b.HasOne("CorporateERP.Core.src.Entities.CompanyEntity", "Company")
+                    b.HasOne("CorporateERP.Core.src.CompanyFeature.CompanyEntity", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -151,7 +171,7 @@ namespace CorporateERP.DataAccess.Migrations
                     b.Navigation("Company");
                 });
 
-            modelBuilder.Entity("CorporateERP.Core.src.Entities.CompanyEntity", b =>
+            modelBuilder.Entity("CorporateERP.Core.src.CompanyFeature.CompanyEntity", b =>
                 {
                     b.HasOne("CorporateERP.Core.src.CompanyGroupFeature.CompanyGroupEntity", "CompanyGroup")
                         .WithMany()

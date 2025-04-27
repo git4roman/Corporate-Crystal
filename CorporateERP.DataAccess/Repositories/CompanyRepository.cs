@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using CorporateERP.Core.src.CompanyGroupFeature;
-using CorporateERP.Core.src.Entities;
+using CorporateERP.Core.src.CompanyFeature;
 using CorporateERP.DataAccess.Data;
 using Microsoft.EntityFrameworkCore;
 

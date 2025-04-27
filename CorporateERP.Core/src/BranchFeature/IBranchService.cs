@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using CorporateERP.Core.src.Dto.Company;
+using CorporateERP.Core.src.BranchFeature;
 
 namespace CorporateERP.Core.src.BranchFeature
 {

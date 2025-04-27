@@ -4,15 +4,15 @@
     <!-- Company Management Section -->
     <div class="mb-4">
         <h6 class="text-uppercase text-secondary small">Company Management</h6>
-        <a href="/CompanyGroup" class="text-white py-2 d-block text-decoration-none">🏢 Company Groups</a>
-        <a href="/Company" class="text-white py-2 d-block text-decoration-none">🏬 Companies</a>
-        <a href="/Branch" class="text-white py-2 d-block text-decoration-none">🏣 Branches</a>
+        <a asp-area="Admin" asp-controller="CompanyGroup" asp-action="Index" class="text-white py-2 d-block text-decoration-none">🏢 Company Groups</a>
+        <a asp-area="Admin" asp-controller="Company" asp-action="Index" class="text-white py-2 d-block text-decoration-none">🏬 Companies</a>
+        <a asp-area="Admin" asp-controller="Branch" asp-action="Index" class="text-white py-2 d-block text-decoration-none">🏣 Branches</a>
     </div>
 
     <!-- User Management Section -->
     <div>
         <h6 class="text-uppercase text-secondary small">User Management</h6>
-        <a href="/User" class="text-white py-2 d-block text-decoration-none">👤 Users</a>
-        <a href="/Role" class="text-white py-2 d-block text-decoration-none">🛡️ Roles</a>
+        <a asp-area="Admin" asp-controller="User" asp-action="Index" class="text-white py-2 d-block text-decoration-none">👤 Users</a>
+        <a asp-area="Admin" asp-controller="Role" asp-action="Index" class="text-white py-2 d-block text-decoration-none">🛡️ Roles</a>
     </div>
 </div>

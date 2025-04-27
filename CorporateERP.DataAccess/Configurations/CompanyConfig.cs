@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
-using CorporateERP.Core.src.Entities;
+using CorporateERP.Core.src.CompanyFeature;
 
 namespace CorporateERP.Configurations
 {
@@ -37,16 +37,20 @@ namespace CorporateERP.Configurations
                 .HasColumnType("time")
                 .HasColumnName("time_only");
 
-
-
             builder.Property(x => x.CompanyGroupId)
                    .HasColumnName("company_group_id");
             builder.HasOne(x => x.CompanyGroup)
                    .WithMany()
                    .HasForeignKey(x => x.CompanyGroupId)
                    .OnDelete(DeleteBehavior.Cascade);
-           
-            
+
+            builder.Property(x => x.Status)
+                .IsRequired()
+                .HasColumnName("status")
+                .HasMaxLength(10)
+                .HasColumnType("varchar(10)");
+
+
         }
     }
     }

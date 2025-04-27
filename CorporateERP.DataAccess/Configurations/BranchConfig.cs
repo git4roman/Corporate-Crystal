@@ -18,6 +18,13 @@ namespace CorporateERP.DataAccess.Configurations
             builder.Property(x=>x.Id).IsRequired().HasColumnName("id");
             builder.Property(x=>x.Name).IsRequired().HasColumnName("name").HasMaxLength(100).HasColumnType("varchar(100)");
             builder.Property(x=>x.Location).IsRequired().HasColumnName("location").HasMaxLength(100).HasColumnType("varchar(100)");
+            builder.Property(x => x.CompanyId)
+                   .HasColumnName("company_id");
+            builder.HasOne(x => x.Company)
+                   .WithMany()
+                   .HasForeignKey(x => x.CompanyId)
+                   .OnDelete(DeleteBehavior.Cascade);
+
             // MySQL compatible date handling
             builder.Property(x => x.CreatedDate)
                 .HasConversion(
@@ -33,6 +40,12 @@ namespace CorporateERP.DataAccess.Configurations
                     v => TimeOnly.FromTimeSpan(v))
                 .HasColumnType("time")
                 .HasColumnName("time_only");
+
+            builder.Property(x => x.Status)
+                .IsRequired()
+                .HasColumnName("status")
+                .HasMaxLength(10)
+                .HasColumnType("varchar(10)");
 
 
 
