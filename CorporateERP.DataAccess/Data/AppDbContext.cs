@@ -4,8 +4,10 @@ using CorporateERP.Core.src.BranchFeature;
 using CorporateERP.Core.src.CompanyFeature;
 using CorporateERP.Core.src.CompanyGroupFeature;
 using CorporateERP.Core.src.RoleFeature;
+using CorporateERP.Core.src.UserFeature;
 using CorporateERP.DataAccess.Configurations;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 
 
 namespace CorporateERP.DataAccess.Data
@@ -19,19 +21,26 @@ namespace CorporateERP.DataAccess.Data
         public DbSet<CompanyEntity> Companies { get; set; }
         public DbSet<BranchEntity> Branches { get; set; }
         public DbSet<RoleEntity> Roles { get; set; }
+        public DbSet<UserEntity> Users { get; set; }
 
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    optionsBuilder.UseSqlServer("Server=localhost;Database=GroupDB;TrustServerCertificate=True;Trusted_Connection=True");
-        //}
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
          
             modelBuilder.ApplyConfiguration(new CompanyGroupConfig());
             modelBuilder.ApplyConfiguration(new CompanyConfig());
             modelBuilder.ApplyConfiguration(new BranchConfig());
+            modelBuilder.ApplyConfiguration(new RoleConfig());
+            modelBuilder.ApplyConfiguration(new UserConfig());
             base.OnModelCreating(modelBuilder);
+            DataSeeder.Seed(modelBuilder);
+
+
+
+
+
+
         }
+
     }
 }
 

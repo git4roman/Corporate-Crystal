@@ -20,7 +20,7 @@ namespace CorporateERP.Core.src.BranchFeature
             CompanyId = companyId;
             Status = Active;
         }
-        public int Id { get; set; }
+        public int Id { get; protected set; }
         public string Name { get; set; }
         public string Location { get; set; }
         public string Status { get; protected set; }

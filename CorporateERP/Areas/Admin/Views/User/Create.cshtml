@@ -1,5 +1,75 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@using CorporateERP.ViewModel.User
+@model UserCreateViewModel
+
+<body class="bg-light">
+    <div class="container py-5">
+        <h3 class="mb-4">Add New User</h3>
+
+        <form asp-area="Admin" asp-controller="User" asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" placeholder="Enter First Name" />
+                <span asp-validation-for="FirstName" class="text-danger" id="firstNameErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" placeholder="Enter Last Name" />
+                <span asp-validation-for="LastName" class="text-danger" id="lastNameErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="Enter Email" />
+                <span asp-validation-for="Email" class="text-danger" id="emailErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Enter Password" />
+                <span asp-validation-for="Password" class="text-danger" id="passwordErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Location" class="form-label"></label>
+                <input asp-for="Location" class="form-control" placeholder="Enter Location" />
+                <span asp-validation-for="Location" class="text-danger" id="locationErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" placeholder="Enter Phone Number" />
+                <span asp-validation-for="PhoneNumber" class="text-danger" id="phoneNumberErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Gender" class="form-label"></label>
+                <input asp-for="Gender" class="form-control" placeholder="Enter Gender" />
+                <span asp-validation-for="Gender" class="text-danger" id="genderErrorSpan"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RoleId" class="form-label">Company Group</label>
+                <select asp-for="RoleId" asp-items="Model.Roles" class="form-select">
+                    <option disabled selected value="">-- Select Role --</option>
+                </select>
+                <span asp-validation-for="RoleId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label"></label>
+                <input asp-for="Username" class="form-control" placeholder="Enter Username" />
+                <span asp-validation-for="Username" class="text-danger" id="usernameErrorSpan"></span>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-area="Admin" asp-controller="User" asp-action="Index" class="btn btn-danger">Back</a>
+                <button type="submit" class="btn btn-success">Add User</button>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>

@@ -74,6 +74,21 @@ namespace CorporateERP.DataAccess.Configurations
                 .HasColumnName("status")
                 .HasMaxLength(10)
                 .HasColumnType("varchar(10)");
+            builder.Property(x => x.CreatedDate)
+                .HasConversion(
+                    v => v.ToDateTime(TimeOnly.MinValue),
+                    v => DateOnly.FromDateTime(v))
+                .HasColumnType("date")
+                .HasColumnName("created_date");
+
+            // MySQL compatible time handling
+            builder.Property(x => x.CreatedTime)
+                .HasConversion(
+                    v => v.ToTimeSpan(),
+                    v => TimeOnly.FromTimeSpan(v))
+                .HasColumnType("time")
+                .HasColumnName("created_time");
+
 
         }
     }

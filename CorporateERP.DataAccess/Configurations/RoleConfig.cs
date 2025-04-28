@@ -14,7 +14,7 @@ namespace CorporateERP.DataAccess.Configurations
 
             builder.Property(x => x.Id)
                 .IsRequired()
-                .HasColumnName("role_id");
+                .HasColumnName("id");
 
             builder.Property(x => x.Name)
                 .IsRequired()

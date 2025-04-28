@@ -12,6 +12,7 @@ using CorporateERP.Core.src.CompanyGroupFeature;
 using CorporateERP.Core.src.BranchFeature;
 using CorporateERP.Core.src.CompanyFeature;
 using CorporateERP.Core.src.RoleFeature;
+using CorporateERP.Core.src.UserFeature;
 //using Erp.Core.CompanyGroupFeature;
 //using CorporateERP.Repository.Core;
 //using Erp.Core;
@@ -37,6 +38,13 @@ builder.Services.AddScoped<IBranchService, BranchService>();
 
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<IRoleService, RoleService>();
+
+
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IUserService, UserService>();
+
+builder.Services.AddScoped<IPasswordHasher<UserEntity>, PasswordHasher<UserEntity>>();
+
 
 
 var app = builder.Build();

@@ -7,7 +7,7 @@ using MySql.EntityFrameworkCore.Metadata;
 namespace CorporateERP.DataAccess.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class Initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -34,16 +34,16 @@ namespace CorporateERP.DataAccess.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Roles",
+                name: "roles",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Name = table.Column<string>(type: "longtext", nullable: false)
+                    role_name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Roles", x => x.Id);
+                    table.PrimaryKey("PK_roles", x => x.id);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -69,6 +69,37 @@ namespace CorporateERP.DataAccess.Migrations
                         principalTable: "company_groups",
                         principalColumn: "group_id",
                         onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "users",
+                columns: table => new
+                {
+                    id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    first_name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    last_name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    email = table.Column<string>(type: "varchar(255)", maxLength: 255, nullable: false),
+                    username = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    password_hash = table.Column<string>(type: "varchar(255)", nullable: false),
+                    location = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    phone_number = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    gender = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false),
+                    status = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false),
+                    created_date = table.Column<DateTime>(type: "date", nullable: false),
+                    created_time = table.Column<TimeSpan>(type: "time", nullable: false),
+                    role_id = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_users", x => x.id);
+                    table.ForeignKey(
+                        name: "FK_users_roles_role_id",
+                        column: x => x.role_id,
+                        principalTable: "roles",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -106,6 +137,11 @@ namespace CorporateERP.DataAccess.Migrations
                 name: "IX_companies_company_group_id",
                 table: "companies",
                 column: "company_group_id");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_users_role_id",
+                table: "users",
+                column: "role_id");
         }
 
         /// <inheritdoc />
@@ -115,10 +151,13 @@ namespace CorporateERP.DataAccess.Migrations
                 name: "branches");
 
             migrationBuilder.DropTable(
-                name: "Roles");
+                name: "users");
 
             migrationBuilder.DropTable(
                 name: "companies");
+
+            migrationBuilder.DropTable(
+                name: "roles");
 
             migrationBuilder.DropTable(
                 name: "company_groups");

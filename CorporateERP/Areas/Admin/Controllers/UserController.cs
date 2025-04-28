@@ -1,83 +1,154 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using System.Threading.Tasks;
+using CorporateERP.Core.src.UserFeature;
+using CorporateERP.DataAccess.Data;
+using CorporateERP.ViewModel.Company;
+using CorporateERP.ViewModel.User;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 namespace CorporateERP.Areas.Admin.Controllers
 {
     [Area("Admin")]
     public class UserController : Controller
     {
-        public ActionResult Index()
-        {
-            return View();
-        }
+        private readonly IUserService _userService;
+        private readonly AppDbContext _appDbContext;
 
-        // GET: UserController/Details/5
-        public ActionResult Details(int id)
+        public UserController(IUserService userService, AppDbContext appDbContext)
         {
-            return View();
+            _userService = userService;
+            _appDbContext = appDbContext; 
         }
-
-        // GET: UserController/Create
-        public ActionResult Create()
+            
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var entityList = await _appDbContext.Users.Include(u => u.Role).ToListAsync();
+            var vm = entityList.Select(u => new UserViewModel
+            {
+                Id = u.Id,
+                FirstName = u.FirstName,
+                LastName    = u.LastName,
+                Email = u.Email,
+                Gender = u.Gender,
+                RoleName= u.Role.Name,
+                Location= u.Location,
+                Username=u.Username
+            }).ToList();
+            return View(vm);
         }
-
-        // POST: UserController/Create
+        [HttpGet]
+        public async Task<ActionResult> Create()
+        {
+            var roles = await _appDbContext.Roles.ToListAsync();
+            if (roles != null)
+            {
+                var vm = new UserCreateViewModel
+                {
+                    Roles = new SelectList(roles, "Id", "Name")
+                };
+                return View(vm);
+            }
+            return RedirectToAction("Index");
+        }
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<IActionResult> Create(UserCreateViewModel vm)
+        {
+            if(!ModelState.IsValid)
+            {
+                return RedirectToAction("Create");
+            }
+            var role = await _appDbContext.Roles.FindAsync(vm.RoleId);
+            if (role != null) {
+                var dto = new UserCreateDto
+                {
+                    Email = vm.Email,
+                    FirstName = vm.FirstName,
+                    LastName = vm.LastName,
+                    Password = vm.Password,
+                    Location = vm.Location,
+                    PhoneNumber = vm.PhoneNumber,
+                    Gender = vm.Gender,
+                    Username = vm.Username,
+                    Role = role
+                };
+            await _userService.Add(dto);
+            return RedirectToAction("Index");
+            }
+            throw new Exception("Role not found");
+        }
+
+        public async Task<IActionResult> Delete(int id)
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                await _userService.Delete(id);
+                return RedirectToAction("Index");
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                return NotFound(ex.Message);
             }
         }
+            
 
-        // GET: UserController/Edit/5
-        public ActionResult Edit(int id)
+
+        [HttpGet]
+        public async Task<IActionResult> Update(int id)
         {
-            return View();
+            var existing= await _appDbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
+            if (existing == null) { return RedirectToAction("Index"); }
+            var roles = await _appDbContext.Roles.ToListAsync();
+            var vm = new UserUpdateViewModel
+            {
+                Email = existing.Email,
+                FirstName = existing.FirstName,
+                LastName = existing.LastName,
+                Location = existing.Location,
+                PhoneNumber = existing.PhoneNumber,
+                Gender = existing.Gender,
+                Username = existing.Username,
+                RoleId = existing.RoleId,
+                Id = existing.Id,
+                Password = "Default",
+                Roles = new SelectList(roles, "Id", "Name")
+            };
+            return View(vm);
+
+            //if (existing != null) { return Content("Chha"); }
+            //return Content("Chhaina");
         }
 
-        // POST: UserController/Edit/5
+
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public async Task<IActionResult> Update(UserUpdateViewModel vm)
         {
-            try
+            var role = await _appDbContext.Roles.FindAsync(vm.RoleId);
+            if (role != null)
             {
-                return RedirectToAction(nameof(Index));
+                var dto = new UserUpdateDto
+                {
+                    Id = vm.Id,
+                    FirstName = vm.FirstName,
+                    LastName = vm.LastName,
+                    Location = vm.Location,
+                    PhoneNumber = vm.PhoneNumber,
+                    Gender = vm.Gender,
+                    Username = vm.Username,
+                    Role= role,
+                    RoleId= vm.RoleId,
+                    Email = vm.Email,
+                    Password = vm.Password
+                };
+                await _userService.Update(dto);
+                return RedirectToAction("Index");
             }
-            catch
-            {
-                return View();
-            }
+            return View(vm);
         }
+        
 
-        // GET: UserController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: UserController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
+        
     }
 }
+ 
