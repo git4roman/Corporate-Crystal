@@ -1,4 +1,4 @@
-﻿namespace CorporateERP.ViewModel.CompanyGroup
+﻿namespace CorporateERP.Areas.Admin.Models.CompanyGroup
 {
     public class CompanyGroupUpdateViewModel: CompanyGroupCreateViewModel
     {

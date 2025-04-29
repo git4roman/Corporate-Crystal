@@ -2,8 +2,8 @@
 using CorporateERP.Core.src.BranchFeature;
 using CorporateERP.DataAccess.Data;
 using CorporateERP.Models;
-using CorporateERP.ViewModel.Branch;
-using CorporateERP.ViewModel.Company;
+using CorporateERP.Areas.Admin.Models.Branch;
+using CorporateERP.Areas.Admin.Models.Company;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;

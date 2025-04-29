@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CorporateERP.DataAccess")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bcedf266792b6fd56e1015bd724490b38560f0f0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2893c01ca46f1569b31639491d49804d75362295")]
 [assembly: System.Reflection.AssemblyProductAttribute("CorporateERP.DataAccess")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CorporateERP.DataAccess")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

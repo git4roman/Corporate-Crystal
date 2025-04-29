@@ -47,5 +47,7 @@ namespace CorporateERP.DataAccess.Repositories
              _appDbContext.Update(entity);
             await _appDbContext.SaveChangesAsync();
         }
+
+        
     }
 }

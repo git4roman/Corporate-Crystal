@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
-namespace CorporateERP.ViewModel.Company
+namespace CorporateERP.Areas.Admin.Models.Company
 {
     public class CompanyViewModel
     {

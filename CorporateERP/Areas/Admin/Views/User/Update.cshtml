@@ -1,4 +1,4 @@
-﻿@using CorporateERP.ViewModel.User
+﻿@using CorporateERP.Areas.Admin.Models.User
 @model UserUpdateViewModel
 
 <div class="container mt-4">
@@ -35,11 +35,11 @@
                     <span asp-validation-for="Email" class="invalid-feedback" id="emailErrorSpan"></span>
                 </div>
 
-                <div class="mb-3">
+                @* <div class="mb-3">
                     <label asp-for="Password" class="form-label fw-bold">Password</label>
                     <input asp-for="Password" value="@Model.Password" type="password" class="form-control" required id="Password">
                     <span asp-validation-for="Password" class="invalid-feedback" id="passwordErrorSpan"></span>
-                </div>
+                </div> *@
 
                 <div class="mb-3">
                     <label asp-for="Gender" class="form-label fw-bold">Gender</label>

@@ -1,8 +1,7 @@
 ﻿using System.Threading.Tasks;
 using CorporateERP.Core.src.UserFeature;
 using CorporateERP.DataAccess.Data;
-using CorporateERP.ViewModel.Company;
-using CorporateERP.ViewModel.User;
+using CorporateERP.Areas.Admin.Models.User;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -111,13 +110,9 @@ namespace CorporateERP.Areas.Admin.Controllers
                 Username = existing.Username,
                 RoleId = existing.RoleId,
                 Id = existing.Id,
-                Password = "Default",
                 Roles = new SelectList(roles, "Id", "Name")
             };
             return View(vm);
-
-            //if (existing != null) { return Content("Chha"); }
-            //return Content("Chhaina");
         }
 
 
@@ -138,14 +133,40 @@ namespace CorporateERP.Areas.Admin.Controllers
                     Username = vm.Username,
                     Role= role,
                     RoleId= vm.RoleId,
-                    Email = vm.Email,
-                    Password = vm.Password
+                    Email = vm.Email
                 };
                 await _userService.Update(dto);
                 return RedirectToAction("Index");
             }
             return View(vm);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdateUserPassword(int id)
+        {
+            var user = await _appDbContext.Users.FindAsync(id);
+            var vm = new UserUpdatePasswordViewModel
+            {
+                Id = id,
+                NewPassword=string.Empty
+            };
+            return View(vm);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateUserPassword(UserUpdatePasswordViewModel vm)
+        {
+            if (vm.NewPassword == null) { return RedirectToAction("UpdateUserPassword"); }
+            var dto = new UserUpdatePasswordDto
+            {
+                Id= vm.Id,
+                NewPassword=vm.NewPassword,
+            };
+            await _userService.UpdatePassword(dto);
+            return RedirectToAction("Index");
+
+        }
+
         
 
         

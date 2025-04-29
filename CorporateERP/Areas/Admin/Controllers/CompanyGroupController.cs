@@ -2,7 +2,7 @@
 using CorporateERP.Core.src.CompanyGroupFeature;
 using CorporateERP.DataAccess.Data;
 using CorporateERP.Models;
-using CorporateERP.ViewModel.CompanyGroup;
+using CorporateERP.Areas.Admin.Models.CompanyGroup;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

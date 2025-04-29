@@ -1,4 +1,4 @@
-﻿namespace CorporateERP.ViewModel.Branch
+﻿namespace CorporateERP.Areas.Admin.Models.Branch
 {
     public class BranchUpdateViewModel:BranchCreateViewModel
     {

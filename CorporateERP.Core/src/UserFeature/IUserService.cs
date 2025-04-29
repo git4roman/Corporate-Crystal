@@ -12,5 +12,6 @@ namespace CorporateERP.Core.src.UserFeature
         Task Add(UserCreateDto dto);
         Task Update(UserUpdateDto dto);
         Task Delete(int id);
+        Task UpdatePassword(UserUpdatePasswordDto dto);
     }
 }

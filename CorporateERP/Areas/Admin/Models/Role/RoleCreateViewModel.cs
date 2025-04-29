@@ -1,4 +1,4 @@
-﻿namespace CorporateERP.ViewModel.Role
+﻿namespace CorporateERP.Areas.Admin.Models.Role
 {
     public class RoleCreateViewModel
     {

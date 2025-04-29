@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace CorporateERP.ViewModel.Branch
+namespace CorporateERP.Areas.Admin.Models.Branch
 {
     public class BranchCreateViewModel
     {

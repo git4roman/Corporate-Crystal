@@ -3,8 +3,7 @@ using CorporateERP.Core.src.CompanyGroupFeature;
 using CorporateERP.Core.src.RoleFeature;
 using CorporateERP.DataAccess.Data;
 using CorporateERP.Models;
-using CorporateERP.ViewModel.CompanyGroup;
-using CorporateERP.ViewModel.Role;
+using CorporateERP.Areas.Admin.Models.Role;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

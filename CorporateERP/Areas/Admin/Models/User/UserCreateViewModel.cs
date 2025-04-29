@@ -3,7 +3,7 @@ using CorporateERP.Core.src.RoleFeature;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace CorporateERP.ViewModel.User
+namespace CorporateERP.Areas.Admin.Models.User
 {
     public class UserCreateViewModel
     {

@@ -1,6 +1,6 @@
 ﻿using CorporateERP.Core.src.RoleFeature;
 
-namespace CorporateERP.ViewModel.User
+namespace CorporateERP.Areas.Admin.Models.User
 {
     public class UserViewModel: UserUpdateViewModel
     {

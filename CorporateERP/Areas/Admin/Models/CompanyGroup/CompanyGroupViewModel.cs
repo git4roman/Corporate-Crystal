@@ -1,5 +1,5 @@
 ﻿using System.Globalization;
-namespace CorporateERP.ViewModel.CompanyGroup
+namespace CorporateERP.Areas.Admin.Models.CompanyGroup
 {
     public class CompanyGroupViewModel: CompanyGroupUpdateViewModel
     {        

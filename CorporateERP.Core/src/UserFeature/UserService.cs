@@ -9,11 +9,11 @@ using CorporateERP.Core.src.UserFeature;
 using Microsoft.AspNetCore.Identity;
 namespace CorporateERP.Core.src.UserFeature
 {
-    public class UserService: IUserService
+    public class UserService : IUserService
     {
         private readonly IUserRepository _userRepository;
         private readonly IPasswordHasher<UserEntity> _passwordHasher;
-        public UserService(IUserRepository x,IPasswordHasher<UserEntity> y) 
+        public UserService(IUserRepository x, IPasswordHasher<UserEntity> y)
         {
             _userRepository = x;
             _passwordHasher = y;
@@ -60,7 +60,14 @@ namespace CorporateERP.Core.src.UserFeature
             entity.Location = dto.Location;
             entity.PhoneNumber = dto.PhoneNumber;
             entity.Gender = dto.Gender;
-            entity.PasswordHash = _passwordHasher.HashPassword(entity, dto.Password);
+            await _userRepository.Update(entity);
+        }
+
+        public async Task UpdatePassword(UserUpdatePasswordDto dto)
+        {
+            var entity = await _userRepository.GetById(dto.Id);
+            if (entity == null) { throw new Exception($"No User found with id {dto.Id}"); }
+            entity.PasswordHash = _passwordHasher.HashPassword(entity, dto.NewPassword);
             await _userRepository.Update(entity);
         }
     }

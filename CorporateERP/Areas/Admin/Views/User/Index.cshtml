@@ -1,4 +1,4 @@
-﻿@using CorporateERP.ViewModel.User
+﻿@using CorporateERP.Areas.Admin.Models.User
 @model List<UserViewModel>
 
 <body class="bg-light">
@@ -42,6 +42,9 @@
                                    class="btn btn-sm btn-danger"
                                    onclick="confirmDelete(event, '@Url.Action("Delete", "User", new { area = "Admin", id=@user.Id })')">
                                     <i class="bi bi-trash"></i> Delete
+                                </a>
+                                <a asp-area="Admin" asp-controller="User" asp-action="UpdateUserPassword" asp-route-id="@user.Id" class="btn btn-sm btn-warning me-2">
+                                    <i class="bi bi-pencil-square"></i> Reset Password
                                 </a>
                             </td>
                         </tr>

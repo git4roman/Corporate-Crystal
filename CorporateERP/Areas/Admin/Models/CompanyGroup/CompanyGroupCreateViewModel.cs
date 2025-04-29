@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace CorporateERP.ViewModel.CompanyGroup
+namespace CorporateERP.Areas.Admin.Models.CompanyGroup
 {
     public class CompanyGroupCreateViewModel
     {
