@@ -5,10 +5,13 @@ using CorporateERP.Models;
 using CorporateERP.Areas.Admin.Models.CompanyGroup;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CorporateERP.Areas.Admin.Controllers
 {
         [Area("Admin")]
+    [Authorize]
+
     public class CompanyGroupController : Controller
     {
 
@@ -33,6 +36,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             }).ToList();
             return View(vm);
         }
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -40,6 +44,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             return View(vm);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(CompanyGroupCreateViewModel vm)
         {
@@ -65,7 +70,7 @@ namespace CorporateERP.Areas.Admin.Controllers
         }
 
 
-        
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public IActionResult Update(int id)
         {
@@ -91,6 +96,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             return View(companygroupedit);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Update(CompanyGroupUpdateViewModel vm)
         {
@@ -109,6 +115,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             return RedirectToAction("Index");
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {

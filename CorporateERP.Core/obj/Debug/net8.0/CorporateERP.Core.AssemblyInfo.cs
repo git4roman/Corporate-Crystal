@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CorporateERP.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2893c01ca46f1569b31639491d49804d75362295")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd29fe4d8a0e68a399bfb568fb8ffb41446ffcf3")]
 [assembly: System.Reflection.AssemblyProductAttribute("CorporateERP.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CorporateERP.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

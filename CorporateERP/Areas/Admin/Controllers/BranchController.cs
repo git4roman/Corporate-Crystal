@@ -7,10 +7,13 @@ using CorporateERP.Areas.Admin.Models.Company;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CorporateERP.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize]
+
     public class BranchController : Controller
     {
         private readonly IBranchService _branchService;
@@ -19,6 +22,8 @@ namespace CorporateERP.Areas.Admin.Controllers
             _branchService = x;
             _appDbContext = y;
         }
+
+        [Authorize]
         public async Task<IActionResult> Index()
         {
             var entity = await _appDbContext.Branches.Include(b=>b.Company).ToListAsync();
@@ -32,6 +37,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             return View(vm);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -43,7 +49,7 @@ namespace CorporateERP.Areas.Admin.Controllers
 
             return View(vm);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create (BranchCreateViewModel vm)
         {
@@ -56,7 +62,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             await _branchService.Add(dto);
             return RedirectToAction("Index");
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Update(int id)
         {
@@ -74,7 +80,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             //await _branchService.Update(vm);
             return View(vm);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Update(BranchUpdateViewModel vm)
         {
@@ -95,7 +101,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             TempData["ToastSuccess"] = "Branch updated successfully!";
             return RedirectToAction("Index");
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {

@@ -6,10 +6,12 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CorporateERP.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class UserController : Controller
     {
         private readonly IUserService _userService;
@@ -156,7 +158,9 @@ namespace CorporateERP.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> UpdateUserPassword(UserUpdatePasswordViewModel vm)
         {
-            if (vm.NewPassword == null) { return RedirectToAction("UpdateUserPassword"); }
+            if (vm.NewPassword == null) { 
+                return RedirectToAction("UpdateUserPassword"); 
+            }
             var dto = new UserUpdatePasswordDto
             {
                 Id= vm.Id,
@@ -164,7 +168,6 @@ namespace CorporateERP.Areas.Admin.Controllers
             };
             await _userService.UpdatePassword(dto);
             return RedirectToAction("Index");
-
         }
 
         

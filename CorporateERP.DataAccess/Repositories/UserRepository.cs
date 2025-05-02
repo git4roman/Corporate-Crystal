@@ -48,6 +48,12 @@ namespace CorporateERP.DataAccess.Repositories
             await _appDbContext.SaveChangesAsync();
         }
 
+        public async Task<UserEntity> GetByEmail(string Email)
+        {
+            var user = await _appDbContext.Users.Include(u=>u.Role).FirstOrDefaultAsync(u=>u.Email == Email);
+            return user;
+        }
+
         
     }
 }

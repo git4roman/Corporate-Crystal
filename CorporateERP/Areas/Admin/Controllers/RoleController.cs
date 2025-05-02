@@ -6,10 +6,13 @@ using CorporateERP.Models;
 using CorporateERP.Areas.Admin.Models.Role;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CorporateERP.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
+
     public class RoleController : Controller
     {
         private readonly IRoleService _roleService;

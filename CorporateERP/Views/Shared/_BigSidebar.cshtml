@@ -15,4 +15,15 @@
         <a asp-area="Admin" asp-controller="User" asp-action="Index" class="text-white py-2 d-block text-decoration-none">👤 Users</a>
         <a asp-area="Admin" asp-controller="Role" asp-action="Index" class="text-white py-2 d-block text-decoration-none">🛡️ Roles</a>
     </div>
+
+    <!-- Profile Section -->
+    <div class="mt-auto">
+        <h6 class="text-uppercase text-secondary small">Profile</h6>
+        <span class="text-white d-block mb-2">Welcome, @User.Identity.Name</span>
+        @* <a asp-area="Admin" asp-controller="Profile" asp-action="Index" class="text-white py-2 d-block text-decoration-none">👤 My Profile</a> *@
+
+        <form asp-area="" asp-controller="Auth" asp-action="Logout" method="post" class="py-2">
+            <button type="submit" class="btn btn-danger w-100">🚪 Logout</button>
+        </form>
+    </div>
 </div>

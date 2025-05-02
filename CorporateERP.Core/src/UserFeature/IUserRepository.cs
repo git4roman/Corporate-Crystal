@@ -14,5 +14,6 @@ namespace CorporateERP.Core.src.UserFeature
         Task Update(UserEntity entity);
         Task<UserEntity> GetById(int id);
         Task Delete(UserEntity entity);
+        Task<UserEntity> GetByEmail(string email);
     }
 }

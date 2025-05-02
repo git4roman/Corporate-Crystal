@@ -70,5 +70,22 @@ namespace CorporateERP.Core.src.UserFeature
             entity.PasswordHash = _passwordHasher.HashPassword(entity, dto.NewPassword);
             await _userRepository.Update(entity);
         }
+
+        public async Task<UserEntity> ValidateUserAsync(UserLoginDto dto)
+        {
+            var user = await _userRepository.GetByEmail(dto.Email);
+            if (user == null)
+            {
+                throw new Exception($"The user with {dto.Email} doesnt exist");
+            }
+            var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, dto.Password);
+            if (result == PasswordVerificationResult.Failed)
+            {
+                throw new Exception("Invalid credentials.");
+            }
+            return user;
+
+        }
+
     }
 }

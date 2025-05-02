@@ -5,10 +5,12 @@ using CorporateERP.Areas.Admin.Models.Company;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CorporateERP.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize]
 
     public class CompanyController : Controller
     {
@@ -34,6 +36,7 @@ namespace CorporateERP.Areas.Admin.Controllers
 
             return View(vm);
         }
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -44,6 +47,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             };
             return View(vm);
         }
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(CompanyCreateViewModel vm)
         {
@@ -63,7 +67,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             await _companyService.Add(dto);
             return RedirectToAction("Index");
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Update(int id)
         {
@@ -84,7 +88,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             return NotFound(); // or redirect somewhere safe
         }
 
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Update(CompanyUpdateViewModel vm)
         {
@@ -107,8 +111,7 @@ namespace CorporateERP.Areas.Admin.Controllers
             TempData["ToastSuccess"] = "Company updated successfully!";
             return RedirectToAction("Index");
         }
-
-
+        [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {

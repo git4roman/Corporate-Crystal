@@ -15,7 +15,7 @@ namespace CorporateERP.Controllers
 
         public IActionResult Index()
         {
-            return RedirectToAction("Index","Dashboard", new {area="Admin"});
+            return RedirectToAction("Login", "Auth");
         }
 
         public IActionResult Privacy()

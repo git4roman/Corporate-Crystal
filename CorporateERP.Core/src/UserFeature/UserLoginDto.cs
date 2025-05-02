@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace CorporateERP.DTOs
+namespace CorporateERP.Core.src.UserFeature
 {
     public class UserLoginDto
     {
@@ -9,5 +9,7 @@ namespace CorporateERP.DTOs
 
         [Required]
         public string Password { get; set; }
+
+        //public UserEntity User { get; set; }
     }
 }
